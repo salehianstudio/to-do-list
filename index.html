@@ -1,0 +1,189 @@
+<!doctype html>
+<html>
+<head>
+	<meta charset="utf-8">	
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	
+	<title>To Do List</title>
+
+	<link rel="stylesheet" href="reset.css" type="text/css">
+	<link rel="stylesheet" href="style.css" type="text/css">
+	
+</head>
+<body>
+	<main>
+		<div id="overlay"></div>
+		<aside> 
+			<a href="../../index.html" id="logo"><img src="picture/task.svg" id="task-img"><h1>MyTaskes</h1></a>
+			<hr>
+			<ul id="filter-menu">
+				<li data-filtername="today">
+					<!-- <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"> -->
+					<svg width="20px" height="20px" class="filter-img" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<g id="SVGRepo_bgCarrier" stroke-width="0"/>
+						<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+						<g id="SVGRepo_iconCarrier"> <path d="M20 10V7C20 5.89543 19.1046 5 18 5H6C4.89543 5 4 5.89543 4 7V10M20 10V19C20 20.1046 19.1046 21 18 21H6C4.89543 21 4 20.1046 4 19V10M20 10H4M8 3V7M16 3V7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/> <rect x="6" y="12" width="3" height="3" rx="0.5" fill="currentColor"/> <rect x="10.5" y="12" width="3" height="3" rx="0.5" fill="currentColor"/> <rect x="15" y="12" width="3" height="3" rx="0.5" fill="currentColor"/> </g>
+					</svg>
+					<span>Today</span>
+					<p>0</p>
+				</li>
+				<li data-filtername="upcoming">
+					<svg fill="currentColor" width="20px" height="20px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke="currentColor">
+						<g id="SVGRepo_bgCarrier" stroke-width="0"/>
+						<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+						<g id="SVGRepo_iconCarrier">
+							<path d="M6,22H18a3,3,0,0,0,3-3V7a2,2,0,0,0-2-2H17V3a1,1,0,0,0-2,0V5H9V3A1,1,0,0,0,7,3V5H5A2,2,0,0,0,3,7V19A3,3,0,0,0,6,22ZM5,12.5a.5.5,0,0,1,.5-.5h13a.5.5,0,0,1,.5.5V19a1,1,0,0,1-1,1H6a1,1,0,0,1-1-1Z"/>
+						</g>
+					</svg>
+					<span>Upcoming</span>
+					<p>0</p>
+				</li>
+				<li data-filtername="completed">
+					<svg fill="currentColor" width="20px" height="20px" viewBox="0 0 1920 1920" xmlns="http://www.w3.org/2000/svg">
+						<g id="SVGRepo_bgCarrier" stroke-width="0"/>
+						<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+						<g id="SVGRepo_iconCarrier"> <path d="M960 1807.059c-467.125 0-847.059-379.934-847.059-847.059 0-467.125 379.934-847.059 847.059-847.059 467.125 0 847.059 379.934 847.059 847.059 0 467.125-379.934 847.059-847.059 847.059M960 0C430.645 0 0 430.645 0 960s430.645 960 960 960 960-430.645 960-960S1489.355 0 960 0M854.344 1157.975 583.059 886.69l-79.85 79.85 351.135 351.133L1454.4 717.617l-79.85-79.85-520.206 520.208Z" fill-rule="evenodd"/> </g>
+					</svg>
+					<span>Completed</span>
+					<p>0</p>
+				</li>
+				<li data-filtername="all" class="activeFilter">
+					<svg width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<g id="SVGRepo_bgCarrier" stroke-width="0"/>
+						<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+						<g id="SVGRepo_iconCarrier"> <path opacity="0.4" d="M12.3691 8.87988H17.6191" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path opacity="0.4" d="M6.38086 8.87988L7.13086 9.62988L9.38086 7.37988" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path opacity="0.4" d="M12.3691 15.8799H17.6191" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path opacity="0.4" d="M6.38086 15.8799L7.13086 16.6299L9.38086 14.3799" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> <path d="M9 22H15C20 22 22 20 22 15V9C22 4 20 2 15 2H9C4 2 2 4 2 9V15C2 20 4 22 9 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/> </g>
+					</svg>
+					<span>All Tasks</span>
+					<p>0</p>
+				</li>
+			</ul>
+
+			<br>
+			<div id="add-project">			
+				<img id="add-project-img" src="picture/add.svg" alt="add new project">
+				<p id="project">PROJECTS</p> 
+			</div>
+
+			<ul id="project-menu">
+			</ul>
+			<button id="reset-program">Restore Defaults</button>
+		</aside>
+		<div id="content">
+			<div id="date">
+				<p>Today</p>
+				<span id="current-date"></span>
+			</div>
+			<div id="menu">
+				<button id="open-menu"><img src="picture/menu.svg"></button>
+				<button id="add-task-button"><img src="picture/add2.svg" alt="add">Add task</button>
+				<input type="search" placeholder="Search tasks" id="search-task">
+			</div>
+			<br>
+			<div id="tasks-information">
+				<ul>
+					<li data-filtername="taskLeft"> 
+						<img src="picture/tasksList.svg" alt="tasks left">
+						<span>0</span>
+						<p>Tasks Left</p>
+					</li>
+					<li data-filtername="completed" > 
+						<img src="picture/greenCompleted.svg" alt="completed">
+						<span>0</span>
+						<p>Completed</p>
+					</li>
+					<li data-filtername="overdue"> 
+						<img src="picture/overdue.svg" alt="overdue">
+						<span>0</span>
+						<p>Overdue</p>
+					</li>
+				</ul>
+			</div>
+			<div id="tasks">
+			</div>
+		</div>
+
+		<!-- all of the divs in bottom are hidden-->
+		<!-- They are menus and ... -->
+		
+		<div id="add-task-div">
+			<div>
+				<img src="picture/close.svg" alt="close">
+				<h2>Add Task</h2>
+				<br>
+				<p>Task : </p>
+				<textarea placeholder="Go shopping"></textarea>
+				<br><br><br>
+				<p>Project :</p>
+				<section></section>
+				<br>
+				<p>Date:</p>
+				<br>
+				<input type="date">
+				<br><br>
+				<button>Add task</button>
+			</div>
+		</div>
+		<div id="edit-task-div">
+			<div>
+				<img src="picture/close.svg" alt="close">
+				<h2>Edit Task</h2>
+				<br>
+				<p>Task : </p>
+				<textarea placeholder="Go shopping"></textarea>
+				<br><br><br>
+				<p>Project :</p>
+				<section></section>
+				<br>
+				<p>Date:</p>
+				<br>
+				<input type="date">
+				<br><br>
+				<button>Add task</button>
+			</div>
+		</div>
+		<div id="add-project-div">
+			<div>
+					<img src="picture/close.svg" alt="close">
+					<h2>Add Project</h2>
+					<br>
+					<p>Project Name: </p>
+					<input type="text" placeholder="work">
+					<br><br><br>
+					<p>Color: </p>
+					<input type="color" value="#3b82f6"> 
+					<br><br>
+					<button>Add project</button>
+			</div>
+		</div>
+		<div id="edit-project-div">
+			<div>
+					<img src="picture/close.svg" alt="close">
+					<h2>Edit Project</h2>
+					<br>
+					<p>Project Name: </p>
+					<input type="text" placeholder="work">
+					<br><br><br>
+					<p>Color: </p>
+					<input type="color" value="#3b82f6"> 
+					<br><br>
+					<button>Edit project</button>
+			</div>
+		</div>
+		<div id="edit-div">
+			<button data-type="delete">Delete</button>
+			<button data-type="edit">Edit</button>
+		</div>
+		<div id="edit-del-div">
+			<button data-type="delete">Delete</button>
+			<button data-type="edit">Edit</button>
+		</div>
+		<!--<div>
+			<p>Start:</p>
+			<span data-date="start"></span>
+			<p>End:</p>
+			<span data-date="end"></span>
+		</div> -->
+	</main>
+	<script src="app.js"></script>
+</body>
+</html>
