@@ -259,7 +259,6 @@ function editTask(selectedId, NewTaskDescription, NewTaskProject, NewTaskEndDate
         }
     }
     saveData();
-    console.log(TASKS);
     loadTasks();
 }
 function searchFiltering(tag, filter) {// tag is a task article
@@ -700,7 +699,6 @@ searchInput.addEventListener('input', () => {
 
         //remove activeFilter class from filtering menus
         filterMenu.querySelector('.activeFilter') ? filterMenu.querySelector('.activeFilter').className = '' : null;
-        console.log( projectMenu.querySelector('.activeFilter'));
         projectMenu.querySelector('.activeFilter') ? projectMenu.querySelector('.activeFilter').className = '' : null;
 
         //======validation=======
@@ -710,7 +708,6 @@ searchInput.addEventListener('input', () => {
         let HTMLTasksFiltered = HTMLTasks.filter(HTMLTask => searchFiltering(HTMLTask, filter));
 
         HTMLTasksFiltered.forEach(HTMLTaskFiltered => HTMLTaskFiltered.style.display = 'none');
-        console.log(HTMLTasksFiltered);
     }, 500);
 });
 initializePage();
