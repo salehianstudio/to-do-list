@@ -66,7 +66,7 @@ function createTask(taskDescription, taskProject, date, done = false) {
     // show date button
     const button = createElement('button');
     const dateImg = createElement('img', {src: 'picture/date.svg', alt: 'date'});
-    const dateText = createElement('p', {textContent: new Date(date[1]).toLocaleDateString('fa-IR', {day: 'numeric', month: 'short'}), class: 'button'});
+    const dateText = createElement('p', {textContent: new Date(date[1]).toLocaleDateString('en-US', {day: 'numeric', month: 'short'}), class: 'button'});
     appendChildren(button, dateImg, dateText);
 
     // a menu to delete or edit task
